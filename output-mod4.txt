@@ -1,0 +1,9 @@
+--- Registering Temp Student ---
+Student Token Received: Yes
+--- Fetching Subjects List ---
+Picked Subject: Embedded Systems (6a51c265dd527e9c03c5ca55)
+--- Fetching Question Bank API ---
+Question Bank Status: 200
+Returned Topics: 3
+Returned Questions: 9
+Tests Done!

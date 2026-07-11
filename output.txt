@@ -1,0 +1,12 @@
+--- Registering Admin ---
+Admin Token Received: Yes
+--- Creating Subject (Admin Only) ---
+Subject Creation Status: 201
+--- Creating Topic (Admin Only) ---
+Topic Creation Status: 201
+--- Fetching Stats (Admin Only) ---
+Admin Stats: { subjects: 6, topics: 12, resources: 54 }
+--- Checking File Upload (FormData) ---
+Upload Result Status: 201
+Upload Saved Url: /uploads/file-1783746954523.pdf
+Tests Done!

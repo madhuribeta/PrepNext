@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for ExamPrep Hub - Start your ECE exam preparation journey">
+  <title>Register | ExamPrep Hub</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Auth Page Container -->
+  <div class="auth-page">
+
+    <!-- Register Card -->
+    <div class="auth-card">
+
+      <!-- Brand Logo -->
+      <div class="brand-logo">
+        <span class="brand-icon">📚</span>
+        <h1>ExamPrep Hub</h1>
+        <p>Create your free student account</p>
+      </div>
+
+      <!-- Register Heading -->
+      <h2>Get Started</h2>
+
+      <!-- Register Form -->
+      <form id="registerForm" novalidate>
+
+        <!-- Name Field -->
+        <div class="input-group-icon mb-3">
+          <i class="bi bi-person input-icon"></i>
+          <input
+            type="text"
+            class="form-control"
+            id="registerName"
+            placeholder="Full Name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <!-- Roll Number Field -->
+        <div class="input-group-icon mb-3">
+          <i class="bi bi-person-badge input-icon"></i>
+          <input
+            type="text"
+            class="form-control"
+            id="registerRollNumber"
+            placeholder="Roll Number (e.g. 22ECE001)"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <!-- Email Field -->
+        <div class="input-group-icon mb-3">
+          <i class="bi bi-envelope input-icon"></i>
+          <input
+            type="email"
+            class="form-control"
+            id="registerEmail"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <!-- Password Field -->
+        <div class="input-group-icon mb-3">
+          <i class="bi bi-lock input-icon"></i>
+          <input
+            type="password"
+            class="form-control"
+            id="registerPassword"
+            placeholder="Password (min. 6 characters)"
+            autocomplete="new-password"
+            required
+            minlength="6"
+          >
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="input-group-icon mb-4">
+          <i class="bi bi-shield-lock input-icon"></i>
+          <input
+            type="password"
+            class="form-control"
+            id="registerConfirmPassword"
+            placeholder="Confirm Password"
+            autocomplete="new-password"
+            required
+            minlength="6"
+          >
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary-custom" id="registerBtn">
+          <i class="bi bi-person-plus me-2"></i>Create Account
+        </button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="auth-divider">or</div>
+
+      <!-- Login Link -->
+      <div class="auth-footer">
+        Already have an account? <a href="/login.html">Sign In</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Utility Scripts -->
+  <script src="/js/utils.js"></script>
+  <!-- Auth Scripts -->
+  <script src="/js/auth.js"></script>
+</body>
+</html>

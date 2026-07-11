@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Topic Study Resources | ExamPrep Hub - Read notes, short/long answers, textbooks and video series">
+  <title>Topic Resources | ExamPrep Hub</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    .topic-header {
+      margin-bottom: 2rem;
+    }
+    .topic-crumbs {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .topic-crumbs a {
+      color: var(--primary-light);
+    }
+    .topic-crumbs span {
+      margin: 0 0.5rem;
+    }
+    .nav-pills .nav-link {
+      background: var(--dark-800);
+      color: var(--text-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 1.2rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+    .nav-pills .nav-link:hover {
+      background: var(--dark-700);
+      color: var(--text-primary);
+    }
+    .nav-pills .nav-link.active {
+      background: var(--gradient-primary);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+    }
+    .resource-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      height: 100%;
+      transition: all var(--transition-fast);
+    }
+    .resource-card:hover {
+      border-color: rgba(108, 99, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    .qa-header {
+      cursor: pointer;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--dark-800);
+      border: 1px solid var(--glass-border);
+      transition: all var(--transition-fast);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .qa-header:hover {
+      background: var(--dark-700);
+    }
+    .qa-body {
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--primary-light);
+      background: rgba(35, 39, 66, 0.3);
+      border-bottom-right-radius: var(--radius-md);
+      border-bottom-left-radius: var(--radius-md);
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+    .qa-body.show {
+      display: block;
+    }
+    .badge-marks {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      background: rgba(108, 99, 255, 0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 0.75rem;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-dark-custom d-lg-none" id="toggleSidebar" aria-label="Toggle Navigation">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <a href="/student/dashboard.html" class="navbar-brand-custom">
+        <span class="brand-icon">📚</span><span>ExamPrep Hub</span>
+      </a>
+    </div>
+
+    <div class="navbar-actions">
+      <div class="navbar-user">
+        <div class="user-avatar" id="navbarAvatar">?</div>
+        <div class="user-info">
+          <span class="user-name" id="navbarName">Student</span>
+          <span class="user-role">Student</span>
+        </div>
+      </div>
+      <button class="btn-logout" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sign Out</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebarContainer">
+    <ul class="sidebar-nav">
+      <li class="nav-label">Navigation</li>
+      <li class="nav-item">
+        <a href="/student/dashboard.html" class="nav-link">
+          <i class="bi bi-grid-fill"></i>Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/student/bookmarks.html" class="nav-link">
+          <i class="bi bi-bookmark-fill"></i>Bookmarks
+        </a>
+      </li>
+
+
+      <li class="nav-label">My Subjects</li>
+      <div id="sidebarSubjectsList"></div>
+    </ul>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <div class="container-fluid">
+      
+      <!-- Breadcrumbs + Back -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="topic-crumbs">
+          <a href="/student/dashboard.html">Dashboard</a><span>/</span>
+          <a id="crumbSubject" href="/student/dashboard.html">Subject</a><span>/</span>
+          <span id="crumbTopic">Topic</span>
+        </div>
+        <a id="backToSubjectBtn" href="#" class="btn btn-outline-custom btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Back to Subject
+        </a>
+      </div>
+
+      <!-- Page loader spinner -->
+      <div class="text-center py-5" id="topicLoader">
+        <div class="loading-spinner loading-spinner-lg text-primary-custom mb-3"></div>
+        <p class="text-muted-custom">Loading study resources...</p>
+      </div>
+
+      <!-- Content (Initially hidden) -->
+      <div id="topicContent" style="display: none;">
+        
+        <!-- Header Info -->
+        <div class="topic-header">
+          <h1 class="h2 text-gradient" id="topicName">Topic Title</h1>
+          <p class="text-muted-custom mb-0" id="topicDescription">Topic detailed description...</p>
+        </div>
+
+        <!-- Navigation Tabs for Resources -->
+        <ul class="nav nav-pills gap-2 mb-4 scrollbar-hidden" id="resourceTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="notes-tab" data-bs-toggle="pill" data-bs-target="#notesPane" type="button" role="tab">
+              <i class="bi bi-file-earmark-pdf me-2"></i>Notes
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="qa-tab" data-bs-toggle="pill" data-bs-target="#qaPane" type="button" role="tab">
+              <i class="bi bi-patch-question me-2"></i>Questions & Answers
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="papers-tab" data-bs-toggle="pill" data-bs-target="#papersPane" type="button" role="tab">
+              <i class="bi bi-file-text me-2"></i>Previous Papers
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="media-tab" data-bs-toggle="pill" data-bs-target="#mediaPane" type="button" role="tab">
+              <i class="bi bi-play-circle me-2"></i>Books & Videos
+            </button>
+          </li>
+
+        </ul>
+
+        <!-- Tab Contents Panes -->
+        <div class="tab-content" id="resourcePillsContent">
+          
+          <!-- Notes Pane -->
+          <div class="tab-pane fade show active" id="notesPane" role="tabpanel" aria-labelledby="notes-tab">
+            <div class="row g-4" id="notesContainer"></div>
+          </div>
+
+          <!-- Q & A Pane -->
+          <div class="tab-pane fade" id="qaPane" role="tabpanel" aria-labelledby="qa-tab">
+            
+            <!-- Long Answers Block -->
+            <h3 class="h6 mb-3 text-primary-custom"><i class="bi bi-file-earmark-text me-2"></i>Long Answer Explanations (10/16 Marks)</h3>
+            <div id="longQAContainer" class="mb-5"></div>
+
+            <!-- Short Answers Block -->
+            <h3 class="h6 mb-3 text-accent-cyan" style="color: var(--accent-cyan) !important;"><i class="bi bi-lightning-charge me-2"></i>Short Answers (2 Marks)</h3>
+            <div id="shortQAContainer"></div>
+
+            <!-- Important Questions Checklist -->
+            <div class="card-custom mt-5">
+              <h3 class="h6 mb-3 text-white"><i class="bi bi-list-check me-2"></i>Important Exam Syllabus Questions</h3>
+              <ul class="list-group list-group-flush border-custom bg-transparent" id="impQuestionsList"></ul>
+            </div>
+            
+          </div>
+
+          <!-- Papers Pane -->
+          <div class="tab-pane fade" id="papersPane" role="tabpanel" aria-labelledby="papers-tab">
+            <div class="row g-4" id="papersContainer"></div>
+          </div>
+
+          <!-- Books & Videos Pane -->
+          <div class="tab-pane fade" id="mediaPane" role="tabpanel" aria-labelledby="media-tab">
+            <div class="row g-4">
+              <!-- Videos list column -->
+              <div class="col-12 col-lg-7">
+                <h3 class="h6 mb-3 text-danger"><i class="bi bi-youtube me-2"></i>Video Explanations & Tutorials</h3>
+                <div class="d-flex flex-column gap-4" id="videosContainer"></div>
+              </div>
+
+              <!-- Books list column -->
+              <div class="col-12 col-lg-5">
+                <h3 class="h6 mb-3 text-primary-custom"><i class="bi bi-book me-2"></i>Recommended Reference Textbooks</h3>
+                <div class="d-flex flex-column gap-3" id="booksContainer"></div>
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Utilities (JWT, API calls) -->
+  <script src="/js/utils.js"></script>
+  <!-- Topic Page JS logic -->
+  <script src="/js/topic.js"></script>
+</body>
+</html>
