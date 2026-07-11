@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ExamPrep Hub 📚
 
 A full-stack ECE Exam Preparation Platform built with **Node.js**, **Express**, and **MongoDB**.
@@ -86,3 +87,6 @@ See `.env.example` for required variables.
 ## License
 
 MIT
+=======
+# PrepNext
+>>>>>>> f35b1517b9082aac00d0cef051a0311e17ac07c1
